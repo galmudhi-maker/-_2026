@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173B45">
+  
+  <title>عَون | A'WN</title>
+  
+  <!-- ملف التصميم -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- خط عربي -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  
+  <header>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <button id="menuBtn" class="primary-btn">☰</button>
+      
+      <h1>عَون | A'WN</h1>
+      
+      <div>
+        <button id="themeBtn" class="primary-btn">◐</button>
+        <button id="soundBtn" class="primary-btn">♫</button>
+      </div>
+    </div>
+  </header>
+  
+  <main class="container">
+    
+    <!-- الترحيب -->
+    <section class="card" style="margin-top:24px;background:linear-gradient(120deg,#173B45,#397F7A);color:white">
+      <span class="badge">منصتك المدرسية</span>
+      <h2 style="margin:12px 0">أهلاً بك في عَون 🌿</h2>
+      <p>مساحة تجمع التنظيم والإنجاز والإبداع في مكان واحد.</p>
+      <p id="todayLabel" style="margin-top:12px"></p>
+    </section>
+    
+    <!-- القائمة -->
+    <aside id="sidebar" class="card" style="margin-top:18px">
+      <h3 class="section-title">القائمة الرئيسية</h3>
+      
+      <nav style="display:flex;flex-wrap:wrap;gap:8px">
+        <button class="primary-btn active" data-page="home">الرئيسية</button>
+        <button class="primary-btn" data-page="classes">الفصول</button>
+        <button class="primary-btn" data-page="students">الطالبات</button>
+        <button class="primary-btn" data-page="attendance">الغياب والحضور</button>
+        <button class="primary-btn" data-page="certificates">الإنجازات</button>
+        <button class="primary-btn" data-page="announcements">الإعلانات</button>
+        <button class="primary-btn" data-page="tools">الأدوات</button>
+        <button class="primary-btn" data-page="settings">الإعدادات</button>
+      </nav>
+    </aside>
+    
+    <!-- البحث -->
+    <section class="card" style="margin-top:18px">
+      <input id="globalSearch" type="search" placeholder="ابحثي عن أداة أو قسم...">
+    </section>
+    
+    <!-- الرئيسية -->
+    <section id="home" class="page" style="margin-top:20px">
+      <h2 class="section-title">لوحة عَون</h2>
+      
+      <div class="grid">
+        <div class="card">
+          <span>عدد الإنجازات</span>
+          <strong id="savedCount" style="display:block;font-size:30px">0</strong>
+        </div>
+        
+        <div class="card">
+          <span>عدد الأفكار</span>
+          <strong id="ideaCount" style="display:block;font-size:30px">0</strong>
+        </div>
+        
+        <div class="card">
+          <span>آخر حفظ</span>
+          <strong id="lastSaved" style="display:block;font-size:18px">—</strong>
+        </div>
+      </div>
+      
+      <div class="card" style="margin-top:18px">
+        <h3>رسالة عَون اليوم ✨</h3>
+        <p>كل إنجاز صغير هو خطوة نحو نجاح كبير.</p>
+      </div>
+    </section>
+    
+    <!-- الفصول -->
+    <section id="classes" class="page" style="display:none;margin-top:20px">
+      <h2 class="section-title">الفصول الدراسية</h2>
+      
+      <div class="grid">
+        <div class="card tool-card">الأول الثانوي</div>
+        <div class="card tool-card">الثاني الثانوي</div>
+        <div class="card tool-card">الثالث الثانوي</div>
+      </div>
+    </section>
+    
+    <!-- الطالبات -->
+    <section id="students" class="page" style="display:none;margin-top:20px">
+      <h2 class="section-title">ملفات الطالبات</h2>
+      
+      <div class="card">
+        <p>تظهر هنا ملفات الطالبات وإنجازاتهن بعد ربطها بقاعدة البيانات.</p>
+      </div>
+    </section>
+    
+    <!-- الحضور -->
+    <section id="attendance" class="page" style="display:none;margin-top:20px">
+      <h2 class="section-title">الحضور والغياب</h2>
+      
+      <div class="card">
+        <p>سجل الحضور والغياب والتأخر.</p>
+        <p class="muted">يجب أن تكون سجلات الغياب خاصة بالمصرح لهن فقط.</p>
+      </div>
+    </section>
+    
+    <!-- الإنجازات -->
+    <section id="certificates" class="page" style="display:none;margin-top:20px">
+      <h2 class="section-title">الإنجازات والشهادات</h2>
+      
+      <div class="card">
+        <p>مساحة لتوثيق الشهادات والمشاركات والإنجازات.</p>
+      </div>
+    </section>
+    
+    <!-- الإعلانات -->
+    <section id="announcements" class="page" style="display:none;margin-top:20px">
+      <h2 class="section-title">الإعلانات</h2>
+      
+      <div class="card">
+        <p>الإعلانات المدرسية والفعاليات والتنبيهات.</p>
+      </div>
+    </section>
+    
+    <!-- الأدوات -->
+    <section id="tools" class="page" style="display:none;margin-top:20px">
+      <h2 class="section-title">أدوات عَون</h2>
+      
+      <div class="grid">
+        <div class="card tool-card">مولد الأسئلة</div>
+        <div class="card tool-card">مؤقت الحصة</div>
+        <div class="card tool-card">عجلة الاختيار</div>
+        <div class="card tool-card">تقسيم المجموعات</div>
+        <div class="card tool-card">لوحة التحفيز</div>
+        <div class="card tool-card">صندوق الأفكار</div>
+      </div>
+    </section>
+    
+    <!-- الإعدادات -->
+    <section id="settings" class="page" style="display:none;margin-top:20px">
+      <h2 class="section-title">الإعدادات</h2>
+      
+      <div class="card">
+        <h3>النسخ الاحتياطي</h3>
+        <button class="primary-btn" id="printBtn">طباعة الصفحة</button>
+        <button class="primary-btn" onclick="exportBackup()">تصدير نسخة احتياطية</button>
+        
+        <div class="field" style="margin-top:15px">
+          استعادة نسخة احتياطية
+          <input type="file" accept=".json" onchange="importBackup(this.files[0])">
+        </div>
+      </div>
+    </section>
+    
+    <!-- نافذة الأدوات -->
+    <div id="modalBackdrop" style="display:none">
+      <div class="card">
+        <button id="closeModal" class="primary-btn">إغلاق</button>
+        <h3 id="modalTitle"></h3>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+    
+  </main>
+  
+  <footer>
+    <p>عَون | A'WN</p>
+    <p>صُنعت لتكون مساحة للتميز والإبداع</p>
+    <span id="year"></span>
+  </footer>
+  
+  <!-- ملف JavaScript بالاسم الذي اخترتيه -->
+  <script src="script.js"></script>
+  
+</body>
+
+</html>
